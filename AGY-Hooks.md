@@ -11,7 +11,7 @@ All hook scripts and configuration templates live in [`chrys/software-factory/ag
 ## 1. Repository & Local Layout
 
 ### Repository Files (`agy_hooks/`)
-* [`hooks.json.example`](https://github.com/chrys/software-factory/blob/main/agy_hooks/hooks.json.example) — Hook bundle template defining `PreInvocation`, `PreToolUse`, `PostToolUse`, `PostInvocation`, and `Stop` entries.
+* [`hooks.json`](https://github.com/chrys/software-factory/blob/main/agy_hooks/hooks.json) — Hook bundle template defining `PreInvocation`, `PreToolUse`, `PostToolUse`, `PostInvocation`, and `Stop` entries.
 * [`guard-pretool.sh`](https://github.com/chrys/software-factory/blob/main/agy_hooks/guard-pretool.sh) — Pre-tool guard for `run_command` that hard-blocks destructive file deletion (`rm`, `unlink`, `shred`, `find -delete`, `mv ... .Trash`), privilege escalation (`sudo`/`su`/`doas`), raw disk commands, and reading/exfiltrating secret files (`.env`, SSH keys, `.pem`, credentials), while gating destructive Git (`push --force`, `reset --hard`, `clean -f`, `branch -D`) and SQL (`DROP`/`TRUNCATE`) commands for explicit user approval.
 * [`pre-invocation.sh`](https://github.com/chrys/software-factory/blob/main/agy_hooks/pre-invocation.sh) — Injects a concise safety policy reminder (`injectSteps`) at the start of each invocation.
 * [`audit-posttool.sh`](https://github.com/chrys/software-factory/blob/main/agy_hooks/audit-posttool.sh) — Appends tool names and commands to `audit.log` after tool execution.
@@ -21,7 +21,7 @@ All hook scripts and configuration templates live in [`chrys/software-factory/ag
 ### Runtime Symlink Layout (`~/.gemini/config/`)
 ```text
 ~/.gemini/config/
-├── hooks.json                  # Generated from hooks.json.example with resolved home path
+├── hooks.json                  # Generated from hooks.json with resolved home path
 └── hooks/
     ├── guard-pretool.sh    -> <path-to-software-factory>/agy_hooks/guard-pretool.sh
     ├── pre-invocation.sh   -> <path-to-software-factory>/agy_hooks/pre-invocation.sh
@@ -60,9 +60,9 @@ All hook scripts and configuration templates live in [`chrys/software-factory/ag
      ln -sf "$f" "$HOME/.gemini/config/hooks/$(basename "$f")"
    done
    ```
-3. **Create `~/.gemini/config/hooks.json` from [`hooks.json.example`](https://github.com/chrys/software-factory/blob/main/agy_hooks/hooks.json.example):**
+3. **Create `~/.gemini/config/hooks.json` from [`hooks.json`](https://github.com/chrys/software-factory/blob/main/agy_hooks/hooks.json.example):**
    ```bash
-   sed "s|/Users/<your-username>|$HOME|g" hooks.json.example > ~/.gemini/config/hooks.json
+   sed "s|/Users/<your-username>|$HOME|g" hooks.json > ~/.gemini/config/hooks.json
    ```
 
 ---
