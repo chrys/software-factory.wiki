@@ -10,7 +10,7 @@ Deterministic shell hooks for **Antigravity CLI (`agy`)** that enforce hard safe
 
 ```text
 ~/.gemini/config/
-├── hooks.json
+├── [hooks.json](https://github.com/chrys/software-factory/blob/main/agy_hooks/hooks.json)
 └── hooks/
     ├── guard-pretool.sh
     ├── pre-invocation.sh
