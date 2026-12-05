@@ -8,7 +8,7 @@ Deterministic shell hooks for **Antigravity CLI (`agy`)** that enforce hard safe
 
 ## 1. Directory Layout
 
-```text
+
 ~/.gemini/config/
 ├── [hooks.json](https://github.com/chrys/software-factory/blob/main/agy_hooks/hooks.json)
 └── hooks/
